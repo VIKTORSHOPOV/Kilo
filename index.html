@@ -7,10 +7,31 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
     <header class="hero">
+        <div class="hero-particles" id="heroParticles"></div>
         <div class="hero-content">
-            <h1>Human-Machine Interaction</h1>
+            <div class="hero-badge">2025 Edition</div>
+            <h1 class="hero-title">
+                <span class="title-line">Human-Machine</span>
+                <span class="title-line gradient-text">Interaction</span>
+            </h1>
             <p class="subtitle">Exploring the Future of Human-Computer Interaction</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="12">0</span>
+                    <span class="stat-label">Lectures</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="8">0</span>
+                    <span class="stat-label">Lab Sessions</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="50">0</span>
+                    <span class="stat-label">Exercises</span>
+                </div>
+            </div>
             <div class="scroll-indicator">
                 <span>Scroll to explore</span>
                 <div class="arrow"></div>
@@ -19,37 +40,74 @@
     </header>
 
     <nav class="sticky-nav">
-        <ul>
-            <li><a href="#home" class="active">Home</a></li>
-            <li><a href="#topics">Topics</a></li>
-            <li><a href="#principles">Principles</a></li>
-            <li><a href="#interactive">Interactive</a></li>
-            <li><a href="#resources">Resources</a></li>
-        </ul>
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">HMI<span class="logo-dot">.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#topics">Topics</a></li>
+                <li><a href="#principles">Principles</a></li>
+                <li><a href="#experiments">Experiments</a></li>
+                <li><a href="#timeline">Timeline</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </nav>
 
     <main>
         <section id="home" class="section">
             <div class="container">
-                <h2>Welcome to HMI Lectures</h2>
+                <h2 class="section-title">Welcome to HMI Lectures</h2>
                 <p class="intro-text">
                     Human-Machine Interaction (HMI) is a multidisciplinary field focused on the design and 
                     implementation of interactive computing systems for human use. This course explores 
                     the theories, principles, and practical applications of creating intuitive and efficient 
-                    human-computer interfaces.
+                    human-computer interfaces through innovative research and hands-on experience.
                 </p>
                 <div class="course-info">
                     <div class="info-card">
-                        <h3>📚 12 Lectures</h3>
+                        <div class="card-icon-wrapper">
+                            <span class="card-icon">📚</span>
+                        </div>
+                        <h3>12 Lectures</h3>
                         <p>Comprehensive coverage of HMI fundamentals and advanced topics</p>
+                        <div class="card-progress">
+                            <div class="progress-bar-mini" data-progress="85"></div>
+                        </div>
                     </div>
                     <div class="info-card">
-                        <h3>🎯 Hands-on Labs</h3>
+                        <div class="card-icon-wrapper">
+                            <span class="card-icon">🎯</span>
+                        </div>
+                        <h3>Hands-on Labs</h3>
                         <p>Practical exercises to apply theoretical knowledge</p>
+                        <div class="card-progress">
+                            <div class="progress-bar-mini" data-progress="92"></div>
+                        </div>
                     </div>
                     <div class="info-card">
-                        <h3>🔬 Research Focus</h3>
+                        <div class="card-icon-wrapper">
+                            <span class="card-icon">🔬</span>
+                        </div>
+                        <h3>Research Focus</h3>
                         <p>Explore cutting-edge developments in interaction design</p>
+                        <div class="card-progress">
+                            <div class="progress-bar-mini" data-progress="78"></div>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-icon-wrapper">
+                            <span class="card-icon">🧠</span>
+                        </div>
+                        <h3>AI Integration</h3>
+                        <p>Machine learning and adaptive interface systems</p>
+                        <div class="card-progress">
+                            <div class="progress-bar-mini" data-progress="70"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -57,9 +115,17 @@
 
         <section id="topics" class="section section-alt">
             <div class="container">
-                <h2>Lecture Topics</h2>
+                <h2 class="section-title">Lecture Topics</h2>
+                <div class="topics-filter">
+                    <button class="filter-btn active" data-filter="all">All Topics</button>
+                    <button class="filter-btn" data-filter="foundations">Foundations</button>
+                    <button class="filter-btn" data-filter="design">Design</button>
+                    <button class="filter-btn" data-filter="technology">Technology</button>
+                    <button class="filter-btn" data-filter="advanced">Advanced</button>
+                </div>
                 <div class="topics-grid">
-                    <div class="topic-card" data-topic="intro">
+                    <div class="topic-card" data-topic="intro" data-category="foundations">
+                        <div class="card-number">01</div>
                         <div class="card-icon">🖥️</div>
                         <h3>Introduction to HMI</h3>
                         <p>History, evolution, and fundamental concepts of human-computer interaction</p>
@@ -68,10 +134,16 @@
                                 <li>The evolution of HCI</li>
                                 <li>Disciplines contributing to HMI</li>
                                 <li>Importance of usability</li>
+                                <li>Key milestones and pioneers</li>
                             </ul>
                         </div>
+                        <div class="card-footer">
+                            <span class="lecture-count">4 sub-topics</span>
+                            <span class="expand-hint">Click to expand →</span>
+                        </div>
                     </div>
-                    <div class="topic-card" data-topic="design">
+                    <div class="topic-card" data-topic="design" data-category="design">
+                        <div class="card-number">02</div>
                         <div class="card-icon">🎨</div>
                         <h3>Design Principles</h3>
                         <p>Visual design principles and best practices for interface creation</p>
@@ -81,10 +153,16 @@
                                 <li>Color theory</li>
                                 <li>Typography</li>
                                 <li>Layout and spacing</li>
+                                <li>Grid systems</li>
                             </ul>
                         </div>
+                        <div class="card-footer">
+                            <span class="lecture-count">5 sub-topics</span>
+                            <span class="expand-hint">Click to expand →</span>
+                        </div>
                     </div>
-                    <div class="topic-card" data-topic="input">
+                    <div class="topic-card" data-topic="input" data-category="technology">
+                        <div class="card-number">03</div>
                         <div class="card-icon">⌨️</div>
                         <h3>Input Modalities</h3>
                         <p>Various methods of human input: keyboard, mouse, touch, gesture, voice</p>
@@ -94,10 +172,16 @@
                                 <li>Touch and multi-touch interfaces</li>
                                 <li>Gesture recognition</li>
                                 <li>Speech and voice interfaces</li>
+                                <li>Brain-computer interfaces</li>
                             </ul>
                         </div>
+                        <div class="card-footer">
+                            <span class="lecture-count">5 sub-topics</span>
+                            <span class="expand-hint">Click to expand →</span>
+                        </div>
                     </div>
-                    <div class="topic-card" data-topic="output">
+                    <div class="topic-card" data-topic="output" data-category="design">
+                        <div class="card-number">04</div>
                         <div class="card-icon">🖼️</div>
                         <h3>Output & Feedback</h3>
                         <p>How systems communicate with users through visual, auditory, and haptic feedback</p>
@@ -107,10 +191,16 @@
                                 <li>Auditory feedback</li>
                                 <li>Haptic interfaces</li>
                                 <li>Error handling and messaging</li>
+                                <li>Notification design</li>
                             </ul>
                         </div>
+                        <div class="card-footer">
+                            <span class="lecture-count">5 sub-topics</span>
+                            <span class="expand-hint">Click to expand →</span>
+                        </div>
                     </div>
-                    <div class="topic-card" data-topic="usability">
+                    <div class="topic-card" data-topic="usability" data-category="foundations">
+                        <div class="card-number">05</div>
                         <div class="card-icon">✅</div>
                         <h3>Usability Testing</h3>
                         <p>Methods and techniques for evaluating interface effectiveness</p>
@@ -120,10 +210,16 @@
                                 <li>A/B testing</li>
                                 <li>User testing methodologies</li>
                                 <li>Analytics and metrics</li>
+                                <li>Eye tracking studies</li>
                             </ul>
                         </div>
+                        <div class="card-footer">
+                            <span class="lecture-count">5 sub-topics</span>
+                            <span class="expand-hint">Click to expand →</span>
+                        </div>
                     </div>
-                    <div class="topic-card" data-topic="accessibility">
+                    <div class="topic-card" data-topic="accessibility" data-category="design">
+                        <div class="card-number">06</div>
                         <div class="card-icon">♿</div>
                         <h3>Accessibility</h3>
                         <p>Designing inclusive interfaces for users with diverse abilities</p>
@@ -133,10 +229,16 @@
                                 <li>Screen reader compatibility</li>
                                 <li>Keyboard navigation</li>
                                 <li>Color contrast requirements</li>
+                                <li>Assistive technologies</li>
                             </ul>
                         </div>
+                        <div class="card-footer">
+                            <span class="lecture-count">5 sub-topics</span>
+                            <span class="expand-hint">Click to expand →</span>
+                        </div>
                     </div>
-                    <div class="topic-card" data-topic="mobile">
+                    <div class="topic-card" data-topic="mobile" data-category="technology">
+                        <div class="card-number">07</div>
                         <div class="card-icon">📱</div>
                         <h3>Mobile Interaction</h3>
                         <p>Design considerations for mobile and tablet interfaces</p>
@@ -146,10 +248,16 @@
                                 <li>Mobile-first approach</li>
                                 <li>Touch target sizing</li>
                                 <li>Context-aware interfaces</li>
+                                <li>Wearable devices</li>
                             </ul>
                         </div>
+                        <div class="card-footer">
+                            <span class="lecture-count">5 sub-topics</span>
+                            <span class="expand-hint">Click to expand →</span>
+                        </div>
                     </div>
-                    <div class="topic-card" data-topic="ar-vr">
+                    <div class="topic-card" data-topic="ar-vr" data-category="advanced">
+                        <div class="card-number">08</div>
                         <div class="card-icon">🥽</div>
                         <h3>AR/VR Interfaces</h3>
                         <p>Spatial computing and immersive interaction design</p>
@@ -159,10 +267,16 @@
                                 <li>Augmented reality applications</li>
                                 <li>Spatial interaction</li>
                                 <li>3D UI design</li>
+                                <li>Mixed reality experiences</li>
                             </ul>
                         </div>
+                        <div class="card-footer">
+                            <span class="lecture-count">5 sub-topics</span>
+                            <span class="expand-hint">Click to expand →</span>
+                        </div>
                     </div>
-                    <div class="topic-card" data-topic="ai">
+                    <div class="topic-card" data-topic="ai" data-category="advanced">
+                        <div class="card-number">09</div>
                         <div class="card-icon">🤖</div>
                         <h3>AI & HMI</h3>
                         <p>Role of artificial intelligence in human-computer interfaces</p>
@@ -172,7 +286,66 @@
                                 <li>Adaptive interfaces</li>
                                 <li>Natural language interfaces</li>
                                 <li>Predictive user modeling</li>
+                                <li>Generative AI in design</li>
                             </ul>
+                        </div>
+                        <div class="card-footer">
+                            <span class="lecture-count">5 sub-topics</span>
+                            <span class="expand-hint">Click to expand →</span>
+                        </div>
+                    </div>
+                    <div class="topic-card" data-topic="multimodal" data-category="advanced">
+                        <div class="card-number">10</div>
+                        <div class="card-icon">🎭</div>
+                        <h3>Multimodal Interfaces</h3>
+                        <p>Combining multiple input and output modalities</p>
+                        <div class="expand-content">
+                            <ul>
+                                <li>Speech + gesture</li>
+                                <li>Eye gaze + touch</li>
+                                <li>Multimodal feedback fusion</li>
+                                <li>Context-aware adaptation</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer">
+                            <span class="lecture-count">4 sub-topics</span>
+                            <span class="expand-hint">Click to expand →</span>
+                        </div>
+                    </div>
+                    <div class="topic-card" data-topic="cognition" data-category="foundations">
+                        <div class="card-number">11</div>
+                        <div class="card-icon">🧩</div>
+                        <h3>Cognitive Models</h3>
+                        <p>Understanding human cognition in interface design</p>
+                        <div class="expand-content">
+                            <ul>
+                                <li>Mental models</li>
+                                <li>Cognitive load theory</li>
+                                <li>Attention and perception</li>
+                                <li>Memory in HCI</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer">
+                            <span class="lecture-count">4 sub-topics</span>
+                            <span class="expand-hint">Click to expand →</span>
+                        </div>
+                    </div>
+                    <div class="topic-card" data-topic="evaluation" data-category="foundations">
+                        <div class="card-number">12</div>
+                        <div class="card-icon">📊</div>
+                        <h3>Evaluation Methods</h3>
+                        <p>Advanced techniques for system evaluation</p>
+                        <div class="expand-content">
+                            <ul>
+                                <li>Quantitative methods</li>
+                                <li>Qualitative analysis</li>
+                                <li>Heuristic walkthroughs</li>
+                                <li>Longitudinal studies</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer">
+                            <span class="lecture-count">4 sub-topics</span>
+                            <span class="expand-hint">Click to expand →</span>
                         </div>
                     </div>
                 </div>
@@ -181,81 +354,216 @@
 
         <section id="principles" class="section">
             <div class="container">
-                <h2>Core Design Principles</h2>
+                <h2 class="section-title">Core Design Principles</h2>
+                <p class="section-desc">Interactive exploration of Jakob Nielsen's 10 usability heuristics</p>
                 <div class="principles-tabs">
-                    <button class="tab-btn active" data-principle="visibility">Visibility of System Status</button>
-                    <button class="tab-btn" data-principle="match">Match System & Real World</button>
-                    <button class="tab-btn" data-principle="control">User Control & Freedom</button>
-                    <button class="tab-btn" data-principle="consistency">Consistency & Standards</button>
+                    <button class="tab-btn active" data-principle="visibility">Visibility</button>
+                    <button class="tab-btn" data-principle="match">Match System</button>
+                    <button class="tab-btn" data-principle="control">User Control</button>
+                    <button class="tab-btn" data-principle="consistency">Consistency</button>
                     <button class="tab-btn" data-principle="error">Error Prevention</button>
+                    <button class="tab-btn" data-principle="recognition">Recognition</button>
+                    <button class="tab-btn" data-principle="flexibility">Flexibility</button>
                 </div>
                 <div class="principles-content">
                     <div class="principle-panel active" id="visibility">
-                        <h3>Visibility of System Status</h3>
-                        <p>The system should always keep users informed about what is going on, through appropriate feedback within reasonable time.</p>
-                        <div class="example-box">
-                            <h4>Example: Progress Indicators</h4>
-                            <div class="progress-demo">
-                                <div class="progress-bar">
-                                    <div class="progress-fill" style="width: 0%"></div>
+                        <div class="principle-grid">
+                            <div class="principle-info">
+                                <h3>Visibility of System Status</h3>
+                                <p>The system should always keep users informed about what is going on, through appropriate feedback within reasonable time.</p>
+                                <div class="principle-tags">
+                                    <span class="tag">Feedback</span>
+                                    <span class="tag">Communication</span>
+                                    <span class="tag">Trust</span>
                                 </div>
-                                <span class="progress-text">0%</span>
                             </div>
-                            <button class="demo-btn" onclick="simulateProgress()">Simulate Loading</button>
+                            <div class="example-box">
+                                <h4>Example: Progress Indicators</h4>
+                                <div class="progress-demo">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 0%"></div>
+                                    </div>
+                                    <span class="progress-text">0%</span>
+                                </div>
+                                <button class="demo-btn" onclick="simulateProgress()">Simulate Loading</button>
+                            </div>
                         </div>
                     </div>
                     <div class="principle-panel" id="match">
-                        <h3>Match Between System & Real World</h3>
-                        <p>The system should speak the users' language, with words, phrases, and concepts familiar to the user, rather than system-oriented terms.</p>
-                        <div class="example-box">
-                            <h4>Example: Familiar Metaphors</h4>
-                            <p>Using trash icons for delete, folders for organization, and familiar visual metaphors helps users understand system functions.</p>
+                        <div class="principle-grid">
+                            <div class="principle-info">
+                                <h3>Match Between System & Real World</h3>
+                                <p>The system should speak the users' language, with words, phrases, and concepts familiar to the user, rather than system-oriented terms.</p>
+                                <div class="principle-tags">
+                                    <span class="tag">Metaphor</span>
+                                    <span class="tag">Language</span>
+                                    <span class="tag">Familiarity</span>
+                                </div>
+                            </div>
+                            <div class="example-box">
+                                <h4>Example: Familiar Metaphors</h4>
+                                <div class="metaphor-demo">
+                                    <div class="metaphor-item">
+                                        <span class="metaphor-icon">🗑️</span>
+                                        <span>Trash = Delete</span>
+                                    </div>
+                                    <div class="metaphor-item">
+                                        <span class="metaphor-icon">📁</span>
+                                        <span>Folder = Organization</span>
+                                    </div>
+                                    <div class="metaphor-item">
+                                        <span class="metaphor-icon">✉️</span>
+                                        <span>Envelope = Message</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="principle-panel" id="control">
-                        <h3>User Control & Freedom</h3>
-                        <p>Users often choose system functions by mistake and will need a clearly marked "emergency exit" to leave the unwanted state without having to go through extended dialog.</p>
-                        <div class="example-box">
-                            <h4>Example: Undo & Cancel</h4>
-                            <button class="demo-btn" onclick="demoUndo()">Action</button>
-                            <button class="demo-btn secondary" onclick="demoUndo()">Undo</button>
-                            <span id="undo-message"></span>
+                        <div class="principle-grid">
+                            <div class="principle-info">
+                                <h3>User Control & Freedom</h3>
+                                <p>Users often choose system functions by mistake and will need a clearly marked "emergency exit" to leave the unwanted state.</p>
+                                <div class="principle-tags">
+                                    <span class="tag">Undo</span>
+                                    <span class="tag">Cancel</span>
+                                    <span class="tag">Navigation</span>
+                                </div>
+                            </div>
+                            <div class="example-box">
+                                <h4>Example: Undo & Cancel</h4>
+                                <div class="undo-demo">
+                                    <button class="demo-btn" onclick="demoUndo()">Perform Action</button>
+                                    <button class="demo-btn secondary" onclick="demoUndo()">Undo</button>
+                                    <div class="undo-history">
+                                        <div class="undo-item" id="undoItem1"></div>
+                                        <div class="undo-item" id="undoItem2"></div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="principle-panel" id="consistency">
-                        <h3>Consistency & Standards</h3>
-                        <p>Users should not have to wonder whether different words, situations, or actions mean the same thing. Follow platform conventions.</p>
-                        <div class="example-box">
-                            <h4>Example: Platform Guidelines</h4>
-                            <p>Following Material Design, Human Interface Guidelines, or Windows UI guidelines ensures consistent user expectations.</p>
+                        <div class="principle-grid">
+                            <div class="principle-info">
+                                <h3>Consistency & Standards</h3>
+                                <p>Users should not have to wonder whether different words, situations, or actions mean the same thing. Follow platform conventions.</p>
+                                <div class="principle-tags">
+                                    <span class="tag">Standards</span>
+                                    <span class="tag">Convention</span>
+                                    <span class="tag">Predictability</span>
+                                </div>
+                            </div>
+                            <div class="example-box">
+                                <h4>Example: Platform Guidelines</h4>
+                                <div class="platform-icons">
+                                    <div class="platform-item">
+                                        <div class="platform-icon material">M</div>
+                                        <span>Material Design</span>
+                                    </div>
+                                    <div class="platform-item">
+                                        <div class="platform-icon apple">A</div>
+                                        <span>Apple HIG</span>
+                                    </div>
+                                    <div class="platform-item">
+                                        <div class="platform-icon fluent">F</div>
+                                        <span>Fluent Design</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="principle-panel" id="error">
-                        <h3>Error Prevention</h3>
-                        <p>Even better than good error messages is a careful design which prevents a problem from occurring in the first place.</p>
-                        <div class="example-box">
-                            <h4>Example: Confirmation Dialogs</h4>
-                            <button class="demo-btn" onclick="demoDelete()">Delete Item</button>
-                            <div id="delete-confirm" class="confirm-box"></div>
+                        <div class="principle-grid">
+                            <div class="principle-info">
+                                <h3>Error Prevention</h3>
+                                <p>Even better than good error messages is a careful design which prevents a problem from occurring in the first place.</p>
+                                <div class="principle-tags">
+                                    <span class="tag">Validation</span>
+                                    <span class="tag">Confirmation</span>
+                                    <span class="tag">Safety</span>
+                                </div>
+                            </div>
+                            <div class="example-box">
+                                <h4>Example: Confirmation Dialogs</h4>
+                                <button class="demo-btn danger" onclick="demoDelete()">Delete Item</button>
+                                <div id="delete-confirm" class="confirm-box"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="principle-panel" id="recognition">
+                        <div class="principle-grid">
+                            <div class="principle-info">
+                                <h3>Recognition Rather Than Recall</h3>
+                                <p>Minimize the user's memory load by making objects, actions, and options visible. The user should not have to remember information.</p>
+                                <div class="principle-tags">
+                                    <span class="tag">Memory</span>
+                                    <span class="tag">Visibility</span>
+                                    <span class="tag">Choices</span>
+                                </div>
+                            </div>
+                            <div class="example-box">
+                                <h4>Example: Visual Choice Cards</h4>
+                                <div class="recognition-demo">
+                                    <div class="choice-card">💡 Remember: Use bright primary actions</div>
+                                    <div class="choice-card">⚡ Quick access to recent files</div>
+                                    <div class="choice-card">📋 Visible command palette</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="principle-panel" id="flexibility">
+                        <div class="principle-grid">
+                            <div class="principle-info">
+                                <h3>Flexibility & Efficiency of Use</h3>
+                                <p>Accelerators — unseen by the novice user — may often speed up the interaction for the expert user.</p>
+                                <div class="principle-tags">
+                                    <span class="tag">Expert Mode</span>
+                                    <span class="tag">Shortcuts</span>
+                                    <span class="tag">Customization</span>
+                                </div>
+                            </div>
+                            <div class="example-box">
+                                <h4>Example: Accelerators & Shortcuts</h4>
+                                <div class="shortcut-demo">
+                                    <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>C</kbd> Copy</div>
+                                    <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>V</kbd> Paste</div>
+                                    <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>Z</kbd> Undo</div>
+                                    <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>S</kbd> Save</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="interactive" class="section section-alt">
+        <section id="experiments" class="section section-alt">
             <div class="container">
-                <h2>Interactive Experiments</h2>
+                <h2 class="section-title">Interactive Experiments</h2>
+                <p class="section-desc">Hands-on HMI experiments to experience interaction principles firsthand</p>
                 <div class="experiments-grid">
                     <div class="experiment-card">
                         <h3>Mouse vs Touch Tracking</h3>
                         <p>Compare input accuracy: Move your cursor or touch the box</p>
                         <div class="tracking-area" id="trackingArea">
+                            <div class="tracking-grid"></div>
                             <div class="tracking-point" id="trackingPoint"></div>
+                            <div class="tracking-trail" id="trackingTrail"></div>
                         </div>
                         <div class="experiment-stats">
-                            <span>Type: <strong id="inputType">-</strong></span>
-                            <span>Positions: <strong id="positionCount">0</strong></span>
+                            <div class="stat-box">
+                                <span class="stat-label">Type</span>
+                                <span class="stat-value" id="inputType">-</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Positions</span>
+                                <span class="stat-value" id="positionCount">0</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Accuracy</span>
+                                <span class="stat-value" id="accuracyScore">-</span>
+                            </div>
                         </div>
                     </div>
                     <div class="experiment-card">
@@ -265,9 +573,24 @@
                             <div class="reaction-box" id="reactionBox">
                                 <span id="reactionText">Click to Start</span>
                             </div>
-                            <div class="reaction-results">
-                                <span>Time: <strong id="reactionTime">-</strong> ms</span>
-                                <span>Average: <strong id="avgTime">-</strong> ms</span>
+                            <div class="reaction-stats">
+                                <div class="stat-box">
+                                    <span class="stat-label">Last Time</span>
+                                    <span class="stat-value" id="reactionTime">-</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-label">Average</span>
+                                    <span class="stat-value" id="avgTime">-</span>
+                                    <span class="stat-unit">ms</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-label">Best</span>
+                                    <span class="stat-value" id="bestTime">-</span>
+                                    <span class="stat-unit">ms</span>
+                                </div>
+                            </div>
+                            <div class="reaction-chart">
+                                <canvas id="reactionChart" width="300" height="100"></canvas>
                             </div>
                         </div>
                     </div>
@@ -276,47 +599,219 @@
                         <p>Click the targets as quickly as possible. Watch how size and distance affect speed.</p>
                         <div class="fitts-test">
                             <div class="fitts-area" id="fittsArea">
-                                <button class="fitts-target" id="fittsTarget">Click Me!</button>
+                                <div class="fitts-target" id="fittsTarget">Click Me!</div>
                             </div>
-                            <div class="fitts-results">
-                                <span>Total Clicks: <strong id="fittsClicks">0</strong></span>
-                                <span>Total Time: <strong id="fittsTotal">0.0</strong> s</span>
+                            <div class="fitts-stats">
+                                <div class="stat-box">
+                                    <span class="stat-label">Clicks</span>
+                                    <span class="stat-value" id="fittsClicks">0</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-label">Total Time</span>
+                                    <span class="stat-value" id="fittsTotal">0.0</span>
+                                    <span class="stat-unit">s</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-label">Avg / Click</span>
+                                    <span class="stat-value" id="fittsAvg">-</span>
+                                    <span class="stat-unit">ms</span>
+                                </div>
                                 <button class="demo-btn small" onclick="resetFitts()">Reset</button>
                             </div>
+                        </div>
+                    </div>
+                    <div class="experiment-card">
+                        <h3>Memory Load Test</h3>
+                        <p>Memorize the sequence of highlighted blocks, then repeat it</p>
+                        <div class="memory-test">
+                            <div class="memory-grid" id="memoryGrid">
+                                <div class="memory-cell" data-index="0"></div>
+                                <div class="memory-cell" data-index="1"></div>
+                                <div class="memory-cell" data-index="2"></div>
+                                <div class="memory-cell" data-index="3"></div>
+                                <div class="memory-cell" data-index="4"></div>
+                                <div class="memory-cell" data-index="5"></div>
+                                <div class="memory-cell" data-index="6"></div>
+                                <div class="memory-cell" data-index="7"></div>
+                                <div class="memory-cell" data-index="8"></div>
+                            </div>
+                            <div class="memory-info">
+                                <span id="memoryStatus">Click Start to begin</span>
+                                <span id="memoryScore">Level: 1</span>
+                            </div>
+                            <button class="demo-btn" onclick="startMemoryTest()">Start Test</button>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="resources" class="section">
+        <section id="timeline" class="section">
             <div class="container">
-                <h2>Resources & Readings</h2>
+                <h2 class="section-title">HMI Evolution Timeline</h2>
+                <p class="section-desc">From command line to brain-computer interfaces</p>
+                <div class="timeline">
+                    <div class="timeline-line"></div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">1960s</span>
+                            <h3>Command Line Interfaces</h3>
+                            <p>Text-based interaction using keyboards and terminals.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">1970s</span>
+                            <h3>GUI Beginnings</h3>
+                            <p>Xerox PARC develops the first graphical user interfaces with windows and icons.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">1980s</span>
+                            <h3>Modern GUI</h3>
+                            <p>Apple Macintosh and Microsoft Windows bring GUIs to the masses.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">1990s</span>
+                            <h3>Web Interfaces</h3>
+                            <p>The internet brings hypertext and web-based interaction to billions.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">2000s</span>
+                            <h3>Mobile Revolution</h3>
+                            <p>Smartphones introduce touch, gestures, and ubiquitous computing.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">2010s</span>
+                            <h3>Natural Interaction</h3>
+                            <p>Voice assistants, AR/VR, and natural language UIs emerge.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">2020s</span>
+                            <h3>AI-Native Interfaces</h3>
+                            <p>Adaptive, intelligent interfaces powered by machine learning.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="resources" class="section section-alt">
+            <div class="container">
+                <h2 class="section-title">Resources & Readings</h2>
                 <div class="resources-grid">
                     <div class="resource-card">
-                        <h3>📖 Required Textbooks</h3>
-                        <ul>
-                            <li>Interaction Design by Preece, Rogers, & Sharp</li>
-                            <li>The Design of Everyday Things by Don Norman</li>
-                            <li>Don't Make Me Think by Steve Krug</li>
+                        <div class="resource-header">
+                            <h3>📖 Required Textbooks</h3>
+                        </div>
+                        <ul class="resource-list">
+                            <li class="resource-item">
+                                <span class="item-icon">📘</span>
+                                <div>
+                                    <strong>Interaction Design</strong>
+                                    <span>Preece, Rogers, & Sharp</span>
+                                </div>
+                            </li>
+                            <li class="resource-item">
+                                <span class="item-icon">📕</span>
+                                <div>
+                                    <strong>The Design of Everyday Things</strong>
+                                    <span>Don Norman</span>
+                                </div>
+                            </li>
+                            <li class="resource-item">
+                                <span class="item-icon">📗</span>
+                                <div>
+                                    <strong>Don't Make Me Think</strong>
+                                    <span>Steve Krug</span>
+                                </div>
+                            </li>
                         </ul>
                     </div>
                     <div class="resource-card">
-                        <h3>🌐 Online Resources</h3>
-                        <ul>
-                            <li>Nielsen Norman Group Articles</li>
-                            <li>Material Design Guidelines</li>
-                            <li>Human Interface Guidelines (Apple)</li>
-                            <li>MDN Web Accessibility</li>
+                        <div class="resource-header">
+                            <h3>🌐 Online Resources</h3>
+                        </div>
+                        <ul class="resource-list">
+                            <li class="resource-item">
+                                <span class="item-icon">🔗</span>
+                                <div>
+                                    <strong>Nielsen Norman Group</strong>
+                                    <span>UX research and articles</span>
+                                </div>
+                            </li>
+                            <li class="resource-item">
+                                <span class="item-icon">🎨</span>
+                                <div>
+                                    <strong>Material Design</strong>
+                                    <span>Google's design system</span>
+                                </div>
+                            </li>
+                            <li class="resource-item">
+                                <span class="item-icon">🍎</span>
+                                <div>
+                                    <strong>Human Interface Guidelines</strong>
+                                    <span>Apple design principles</span>
+                                </div>
+                            </li>
+                            <li class="resource-item">
+                                <span class="item-icon">♿</span>
+                                <div>
+                                    <strong>MDN Web Accessibility</strong>
+                                    <span>Accessibility guides</span>
+                                </div>
+                            </li>
                         </ul>
                     </div>
                     <div class="resource-card">
-                        <h3>🛠️ Tools & Software</h3>
-                        <ul>
-                            <li>Figma - UI/UX Design</li>
-                            <li>Adobe XD - Prototyping</li>
-                            <li>D3.js - Data Visualization</li>
-                            <li>WebAIM - Accessibility Testing</li>
+                        <div class="resource-header">
+                            <h3>🛠️ Tools & Software</h3>
+                        </div>
+                        <ul class="resource-list">
+                            <li class="resource-item">
+                                <span class="item-icon">🎯</span>
+                                <div>
+                                    <strong>Figma</strong>
+                                    <span>UI/UX Design & Prototyping</span>
+                                </div>
+                            </li>
+                            <li class="resource-item">
+                                <span class="item-icon">📐</span>
+                                <div>
+                                    <strong>Adobe XD</strong>
+                                    <span>Prototyping & Design</span>
+                                </div>
+                            </li>
+                            <li class="resource-item">
+                                <span class="item-icon">📊</span>
+                                <div>
+                                    <strong>D3.js</strong>
+                                    <span>Data Visualization</span>
+                                </div>
+                            </li>
+                            <li class="resource-item">
+                                <span class="item-icon">🧪</span>
+                                <div>
+                                    <strong>WebAIM</strong>
+                                    <span>Accessibility Testing</span>
+                                </div>
+                            </li>
                         </ul>
                     </div>
                 </div>
@@ -326,7 +821,10 @@
 
     <footer>
         <div class="container">
-            <p>© 2026 Human-Machine Interaction Lectures | Course Materials</p>
+            <div class="footer-content">
+                <p class="footer-text">© 2026 Human-Machine Interaction Lectures</p>
+                <p class="footer-sub">Course Materials | Designed for Learning</p>
+            </div>
         </div>
     </footer>
 
